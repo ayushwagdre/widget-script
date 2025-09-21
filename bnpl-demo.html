@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BNPL Widget Demo - PaySplit</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin: 0 0 10px 0;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .demo-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .demo-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .demo-card h3 {
+            margin: 0 0 15px 0;
+            color: #1f2937;
+            font-size: 1.5rem;
+        }
+
+        .demo-card p {
+            margin: 0 0 20px 0;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .product-showcase {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .product {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .product-image {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .product-details h2 {
+            margin: 0 0 10px 0;
+            font-size: 2rem;
+            color: #1f2937;
+        }
+
+        .product-price {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #059669;
+            margin: 10px 0;
+        }
+
+        .product-description {
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .controls {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .controls h4 {
+            margin: 0 0 15px 0;
+            color: #374151;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .control-group label {
+            min-width: 120px;
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        .control-group input, .control-group select {
+            padding: 8px 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .integration-code {
+            background: #1f2937;
+            color: #e5e7eb;
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        .code-header {
+            color: #10b981;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .product {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .demo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💳 PaySplit Widget</h1>
+            <p>Customizable Buy Now, Pay Later Widget for E-commerce Sites</p>
+        </div>
+
+        <!-- Live Product Demo -->
+        <div class="product-showcase">
+            <div class="product">
+                <div class="product-image">📱</div>
+                <div class="product-details">
+                    <h2>Premium Smartphone</h2>
+                    <div class="product-price" id="productPrice">$899.99</div>
+                    <div class="product-description">
+                        Latest flagship smartphone with advanced camera system,
+                        premium build quality, and cutting-edge performance.
+                    </div>
+
+                    <!-- Default Widget -->
+                    <div class="bnpl-widget"
+                         data-amount="899.99"
+                         data-currency="$"
+                         data-brand-name="PaySplit"
+                         data-primary-color="#40B5A6"
+                         data-secondary-color="#6366F1">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Controls -->
+            <div class="controls">
+                <h4>🎛️ Live Customization</h4>
+                <div class="control-group">
+                    <label>Amount:</label>
+                    <input type="number" id="amountControl" value="899.99" step="0.01">
+                </div>
+                <div class="control-group">
+                    <label>Brand Name:</label>
+                    <input type="text" id="brandControl" value="PaySplit">
+                </div>
+                <div class="control-group">
+                    <label>Primary Color:</label>
+                    <input type="color" id="primaryColorControl" value="#40B5A6">
+                </div>
+                <div class="control-group">
+                    <label>Secondary Color:</label>
+                    <input type="color" id="secondaryColorControl" value="#6366F1">
+                </div>
+                <div class="control-group">
+                    <label>Installments:</label>
+                    <select id="installmentsControl">
+                        <option value="3" selected>3 months</option>
+                        <option value="4">4 months</option>
+                        <option value="6">6 months</option>
+                        <option value="12">12 months</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo Variations -->
+        <div class="demo-grid">
+            <!-- Minimal Widget -->
+            <div class="demo-card">
+                <h3>🎯 Minimal Style</h3>
+                <p>Clean and simple design perfect for minimalist e-commerce sites.</p>
+
+                <div class="bnpl-widget"
+                     data-amount="299.99"
+                     data-brand-name="QuickPay"
+                     data-primary-color="#000000"
+                     data-secondary-color="#333333"
+                     data-accent-color="#666666"
+                     data-bg-color="#FFFFFF">
+                </div>
+
+                <div class="integration-code">
+                    <div class="code-header">Integration Code:</div>
+&lt;div class="bnpl-widget"
+     data-amount="299.99"
+     data-brand-name="QuickPay"
+     data-primary-color="#000000"&gt;
+&lt;/div&gt;
+&lt;script src="bnpl-widget.js"&gt;&lt;/script&gt;
+                </div>
+            </div>
+
+            <!-- Colorful Widget -->
+            <div class="demo-card">
+                <h3>🌈 Vibrant Theme</h3>
+                <p>Eye-catching design with bold colors for modern brands.</p>
+
+                <div class="bnpl-widget"
+                     data-amount="159.99"
+                     data-brand-name="FlexPay"
+                     data-primary-color="#FF6B6B"
+                     data-secondary-color="#4ECDC4"
+                     data-accent-color="#45B7D1"
+                     data-installment-count="4">
+                </div>
+
+                <div class="integration-code">
+                    <div class="code-header">Integration Code:</div>
+&lt;div class="bnpl-widget"
+     data-amount="159.99"
+     data-brand-name="FlexPay"
+     data-primary-color="#FF6B6B"
+     data-installment-count="4"&gt;
+&lt;/div&gt;
+&lt;script src="bnpl-widget.js"&gt;&lt;/script&gt;
+                </div>
+            </div>
+
+            <!-- Professional Widget -->
+            <div class="demo-card">
+                <h3>💼 Professional</h3>
+                <p>Corporate-friendly design suitable for B2B platforms.</p>
+
+                <div class="bnpl-widget"
+                     data-amount="1299.99"
+                     data-brand-name="BusinessPay"
+                     data-primary-color="#2563EB"
+                     data-secondary-color="#1E40AF"
+                     data-accent-color="#059669"
+                     data-installment-count="6">
+                </div>
+
+                <div class="integration-code">
+                    <div class="code-header">Integration Code:</div>
+&lt;div class="bnpl-widget"
+     data-amount="1299.99"
+     data-brand-name="BusinessPay"
+     data-primary-color="#2563EB"
+     data-installment-count="6"&gt;
+&lt;/div&gt;
+&lt;script src="bnpl-widget.js"&gt;&lt;/script&gt;
+                </div>
+            </div>
+
+            <!-- Auto-Show Widget -->
+            <div class="demo-card">
+                <h3>⚡ Auto-Show</h3>
+                <p>Automatically displays after page load to capture attention.</p>
+
+                <div class="bnpl-widget"
+                     data-amount="599.99"
+                     data-brand-name="InstantPay"
+                     data-primary-color="#8B5CF6"
+                     data-secondary-color="#A78BFA"
+                     data-auto-show="false"
+                     data-title="Split your payment instantly!"
+                     data-subtitle="No credit check required">
+                </div>
+
+                <div class="integration-code">
+                    <div class="code-header">Integration Code:</div>
+&lt;div class="bnpl-widget"
+     data-amount="599.99"
+     data-auto-show="true"
+     data-title="Split your payment instantly!"&gt;
+&lt;/div&gt;
+&lt;script src="bnpl-widget.js"&gt;&lt;/script&gt;
+                </div>
+            </div>
+        </div>
+
+        <!-- Documentation -->
+        <div class="product-showcase">
+            <h2>📚 Integration Guide</h2>
+
+            <h3>Basic Usage</h3>
+            <div class="integration-code">
+                <div class="code-header">1. Include the script:</div>
+&lt;script src="https://yourcdn.com/bnpl-widget.js"&gt;&lt;/script&gt;
+
+                <div class="code-header">2. Add widget placeholder:</div>
+&lt;div class="bnpl-widget" data-amount="199.99"&gt;&lt;/div&gt;
+
+                <div class="code-header">3. Customize with data attributes:</div>
+&lt;div class="bnpl-widget"
+     data-amount="199.99"
+     data-brand-name="YourBrand"
+     data-primary-color="#FF6B6B"
+     data-installment-count="4"
+     data-currency="€"&gt;
+&lt;/div&gt;
+            </div>
+
+            <h3>Available Options</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div>
+                    <h4>Basic Configuration</h4>
+                    <ul>
+                        <li><code>data-amount</code> - Purchase amount</li>
+                        <li><code>data-currency</code> - Currency symbol ($, €, £)</li>
+                        <li><code>data-installment-count</code> - Number of payments (3-12)</li>
+                        <li><code>data-brand-name</code> - Your brand name</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Styling</h4>
+                    <ul>
+                        <li><code>data-primary-color</code> - Main brand color</li>
+                        <li><code>data-secondary-color</code> - Secondary color</li>
+                        <li><code>data-accent-color</code> - Accent color</li>
+                        <li><code>data-bg-color</code> - Background color</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Behavior</h4>
+                    <ul>
+                        <li><code>data-auto-show</code> - Auto-display modal</li>
+                        <li><code>data-show-close-button</code> - Show close button</li>
+                        <li><code>data-overlay-close</code> - Close on overlay click</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Content</h4>
+                    <ul>
+                        <li><code>data-title</code> - Modal title</li>
+                        <li><code>data-subtitle</code> - Modal subtitle</li>
+                        <li><code>data-features</code> - Custom features JSON</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include the widget script -->
+    <script src="bnpl-widget.js"></script>
+
+    <!-- Demo controls script -->
+    <script>
+        // Live controls functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const amountControl = document.getElementById('amountControl');
+            const brandControl = document.getElementById('brandControl');
+            const primaryColorControl = document.getElementById('primaryColorControl');
+            const secondaryColorControl = document.getElementById('secondaryColorControl');
+            const installmentsControl = document.getElementById('installmentsControl');
+            const productPrice = document.getElementById('productPrice');
+
+            // Get the first widget for live updates
+            const liveWidget = document.querySelector('.bnpl-widget');
+
+            function updateWidget() {
+                const amount = parseFloat(amountControl.value);
+                const brand = brandControl.value;
+                const primaryColor = primaryColorControl.value;
+                const secondaryColor = secondaryColorControl.value;
+                const installments = parseInt(installmentsControl.value);
+
+                // Update product price display
+                productPrice.textContent = `$${amount.toFixed(2)}`;
+
+                // Update widget data attributes
+                liveWidget.dataset.amount = amount;
+                liveWidget.dataset.brandName = brand;
+                liveWidget.dataset.primaryColor = primaryColor;
+                liveWidget.dataset.secondaryColor = secondaryColor;
+                liveWidget.dataset.installmentCount = installments;
+
+                // Recreate widget
+                if (liveWidget._bnplWidget) {
+                    liveWidget._bnplWidget.updateConfig({
+                        amount: amount,
+                        brandName: brand,
+                        primaryColor: primaryColor,
+                        secondaryColor: secondaryColor,
+                        installmentCount: installments
+                    });
+                }
+            }
+
+            // Bind events
+            amountControl.addEventListener('input', updateWidget);
+            brandControl.addEventListener('input', updateWidget);
+            primaryColorControl.addEventListener('change', updateWidget);
+            secondaryColorControl.addEventListener('change', updateWidget);
+            installmentsControl.addEventListener('change', updateWidget);
+
+            // Add some demo analytics
+            window.BNPLWidget.prototype._originalShow = window.BNPLWidget.prototype.show;
+            window.BNPLWidget.prototype.show = function() {
+                console.log('BNPL Widget opened:', this.config);
+                return this._originalShow();
+            };
+
+            console.log('🎉 BNPL Widget Demo loaded! Open browser console to see events.');
+        });
+    </script>
+</body>
+</html>

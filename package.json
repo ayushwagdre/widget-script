@@ -1,0 +1,48 @@
+{
+  "name": "bnpl-widget",
+  "version": "1.0.0",
+  "description": "Production-ready Buy Now, Pay Later widget for e-commerce websites",
+  "main": "bnpl-widget.js",
+  "files": [
+    "bnpl-widget.js",
+    "bnpl-widget-enhanced.js",
+    "bnpl-demo.html",
+    "bnpl-demo-enhanced.html",
+    "README.md"
+  ],
+  "scripts": {
+    "demo": "open bnpl-demo.html",
+    "demo-enhanced": "open bnpl-demo-enhanced.html",
+    "build": "echo 'No build step required - vanilla JavaScript'",
+    "test": "echo 'Open demo files in browser to test'"
+  },
+  "keywords": [
+    "bnpl",
+    "buy-now-pay-later",
+    "payment",
+    "widget",
+    "installments",
+    "e-commerce",
+    "fintech",
+    "klarna",
+    "afterpay",
+    "simpl"
+  ],
+  "author": "Ayush Gadre",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/bnpl-widget.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/bnpl-widget/issues"
+  },
+  "homepage": "https://github.com/your-username/bnpl-widget#readme",
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "devDependencies": {},
+  "dependencies": {}
+}
