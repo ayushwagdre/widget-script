@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Trendlyne IPO Widget Example</title>
+    <style>
+      /* Simple centering and responsive container */
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial;
+        margin: 0;
+        padding: 2rem;
+        background: #f7f8fb;
+        color: #111;
+      }
+      .widget-wrap {
+        max-width: 1100px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 6px 18px rgba(20, 30, 40, 0.06);
+        padding: 20px;
+      }
+      .widget-header {
+        margin-bottom: 12px;
+        font-size: 1.1rem;
+        color: #222;
+      }
+      /* if the widget injects iframe or wide content, allow it to be responsive */
+      .widget-inner {
+        width: 100%;
+        overflow: hidden;
+      }
+      /* small visual fallback when JS is disabled */
+      .noscript-fallback {
+        padding: 1rem;
+        background: #fffbe6;
+        border-radius: 6px;
+        margin-top: 12px;
+        color: #6a4b00;
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="widget-wrap" role="region" aria-label="Trendlyne IPO widget">
+      <div class="widget-header">Trendlyne — IPO widget</div>
+
+      <div class="widget-inner">
+        <!-- — copy/paste the widget blockquote and script exactly as provided by Trendlyne — -->
+        <blockquote
+          class="trendlyne-widgets"
+          data-get-url="https://trendlyne.com/web-widget/ipo-widget/Poppins/?activeCol=006AFW&linksCol=ff4e54&primary=202020&secondary=666666&positive=00a25b&negative=ff4e54"
+          data-theme="light"
+        ></blockquote>
+
+        <script
+          async
+          src="https://cdn-static.trendlyne.com/static/js/webwidgets/tl-widgets.js"
+          charset="utf-8"
+        ></script>
+        <!-- — end widget — -->
+      </div>
+
+      <!-- Technical Widget -->
+      <div class="widget-header" style="margin-top: 2rem">
+        Trendlyne — Technical widget
+      </div>
+      <div class="widget-inner">
+        <blockquote
+          class="trendlyne-widgets"
+          data-get-url="https://trendlyne.com/web-widget/technical-widget/Poppins/INFY/?posCol=00A25B&primaryCol=006AFF&negCol=EB3B00&neuCol=F7941E"
+          data-theme="light"
+        ></blockquote>
+
+        <script
+          async
+          src="https://cdn-static.trendlyne.com/static/js/webwidgets/tl-widgets.js"
+          charset="utf-8"
+        ></script>
+      </div>
+
+      <noscript class="noscript-fallback">
+        JavaScript is required to display this widget. Visit
+        <a href="https://trendlyne.com" target="_blank" rel="noopener"
+          >Trendlyne</a
+        >
+        to view IPO info.
+      </noscript>
+    </div>
+
+    <!-- Optional: small inline script to adjust sizing / debugging -->
+    <script>
+      (function () {
+        // If the widget creates an iframe and you want to ensure it fits,
+        // you can try to observe and adjust its container height dynamically.
+        // This is optional and may not be necessary for the official widget.
+        const wrap = document.querySelector(".widget-inner");
+        if (!wrap) return;
+        const observer = new MutationObserver(() => {
+          // give any injected content a bit of time to layout
+          setTimeout(() => {
+            // if there's an iframe, try to make it responsive
+            const iframe = wrap.querySelector("iframe");
+            if (iframe) {
+              iframe.style.maxWidth = "100%";
+              iframe.style.width = "100%";
+              iframe.style.border = "0";
+              // leave height alone unless you know a good value:
+              // iframe.style.height = '600px';
+            }
+          }, 100);
+        });
+        observer.observe(wrap, { childList: true, subtree: true });
+      })();
+    </script>
+  </body>
+</html>
